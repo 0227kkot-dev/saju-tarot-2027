@@ -333,15 +333,16 @@
     html += '<div class="card pro-gate" id="saju-gate">' +
       '<p class="eyebrow">2027 풀 리포트</p>' +
       '<h2>열두 달을 다 펼쳐<br>한 해를 통째로 봅니다</h2>' +
-      '<p class="price">4,900원<small>1회 결제, 이 기기에 영구 보관</small></p>' +
+      '<p class="price">$3.99<small>약 5,500원, 1회 결제, 이 기기에 영구 보관</small></p>' +
       '<ul class="pro-list">' +
       '<li>1월부터 12월까지, 달마다 기운과 Move/Hold 판단</li>' +
       '<li>달마다 재물, 연애, 일에 뭘 해야 하는지</li>' +
       '<li>새는 구멍과 들어오는 시기, 심층 4대 분석</li>' +
       '<li>부족한 오행으로 보는 개운 처방</li>' +
       '<li>10년 대운 흐름과 지금 서 있는 자리</li>' +
-      '<li>인쇄와 PDF 저장</li>' +
+      '<li>연애타로 2번, 3번 카드 전체 해석과 인쇄, PDF 저장</li>' +
       '</ul>' +
+      '<a class="btn gold wide" href="https://kkotthreads.gumroad.com/l/saju-tarot-2027" target="_blank" rel="noopener">풀 리포트 코드 받기 ($3.99)</a>' +
       '<p class="hint" style="margin-top:16px;color:rgba(243,236,220,.5)">결제 후 받은 코드를 위 잠금 카드에 넣으면 바로 열려요.</p>' +
       '</div>';
     return html;

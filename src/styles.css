@@ -202,6 +202,7 @@ main { max-width: 780px; margin: 0 auto; padding: 0 20px 40px; }
 .btn.gold { background: var(--paper-2); border-color: var(--line-2); color: var(--gold); }
 .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink-2); }
 .btn.wide { width: 100%; margin-top: 26px; padding: 15px; letter-spacing: .5px; }
+a.btn { text-decoration: none; }
 .form-error { margin-top: 14px; color: var(--red); font-size: 12.5px; }
 
 /* ---------------------------------------------------------------- result */
