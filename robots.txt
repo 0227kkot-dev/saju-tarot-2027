@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://0227kkot-dev.github.io/saju-tarot-2027/sitemap.xml

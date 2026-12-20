@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d1c">
+<title>2027 정미년 신년사주와 연애타로</title>
+<meta name="description" content="2027 정미년, 내 사주로 읽는 한 해. 실제 만세력으로 세운을 세우고, 12달 흐름과 연애타로 3장을 한자리에서 봅니다. 생일은 기기 안에서만 계산됩니다.">
+<meta property="og:title" content="2027 정미년 신년사주와 연애타로">
+<meta property="og:description" content="정미년의 기운을 실제 만세력으로 읽고, 메이저 아르카나 3장으로 마음을 봅니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230b0d1c'/><rect x='8' y='8' width='48' height='48' fill='none' stroke='%23d8bd8a'/><text x='32' y='43' font-size='26' text-anchor='middle' fill='%23e8d4a8' font-family='serif'>未</text></svg>">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#top" aria-label="정미년 사주 타로">
+      <span class="seal" aria-hidden="true">丁未</span>
+      <span class="brand-text">정미년<em>사주 타로</em></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="메뉴">
+      <button type="button" role="tab" class="tab is-on" data-tab="saju" aria-selected="true">신년사주</button>
+      <button type="button" role="tab" class="tab" data-tab="tarot" aria-selected="false">연애타로</button>
+      <button type="button" role="tab" class="tab" data-tab="today" aria-selected="false">오늘</button>
+    </nav>
+  </div>
+  <button type="button" class="today-strip" id="today-strip" aria-label="오늘의 일진 보기">
+    <span class="ts-dot" aria-hidden="true"></span>
+    <span class="ts-date" id="ts-date">오늘</span>
+    <span class="ts-pillar" id="ts-pillar">일진</span>
+    <span class="ts-line" id="ts-line">한 줄 타로를 불러오는 중</span>
+    <span class="ts-arrow" aria-hidden="true">›</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ================================================== TAB 1 : 신년사주 -->
+  <section class="panel is-on" id="panel-saju" role="tabpanel">
+    <div class="hero">
+      <div class="hero-mark" aria-hidden="true"><span>2027</span><b>丁未</b><i></i></div>
+      <p class="eyebrow">2027 정미년 丁未</p>
+      <h1>한 해의 기운을<br>먼저 읽어두는 사람</h1>
+      <p class="lede">만세력으로 세운을 세우고, 12달을 달마다 펼쳐봅니다. 올해 어디서 밀고 어디서 쉬어야 하는지까지.</p>
+      <ul class="hero-facts">
+        <li>실제 만세력 계산</li>
+        <li>12달 상세 운세</li>
+        <li>3D 타로 22장</li>
+      </ul>
+    </div>
+
+    <form class="card form" id="birth-form" novalidate>
+      <div class="form-head">
+        <h2>태어난 순간을 알려주세요</h2>
+        <p>생일과 시간은 이 기기 안에서만 계산됩니다. 어디로도 보내지 않아요.</p>
+      </div>
+
+      <div class="seg" role="group" aria-label="달력">
+        <button type="button" class="seg-btn is-on" data-cal="solar">양력</button>
+        <button type="button" class="seg-btn" data-cal="lunar">음력</button>
+      </div>
+
+      <div class="field">
+        <span class="label">생년월일</span>
+        <div class="date-row">
+          <input class="inp" id="in-y" type="number" inputmode="numeric" placeholder="0000" min="1900" max="2100" aria-label="연도">
+          <span class="unit">년</span>
+          <input class="inp" id="in-m" type="number" inputmode="numeric" placeholder="00" min="1" max="12" aria-label="월">
+          <span class="unit">월</span>
+          <input class="inp" id="in-d" type="number" inputmode="numeric" placeholder="00" min="1" max="31" aria-label="일">
+          <span class="unit">일</span>
+        </div>
+        <label class="check" id="leap-wrap" hidden>
+          <input type="checkbox" id="in-leap"> 윤달입니다
+        </label>
+      </div>
+
+      <div class="field">
+        <label class="check" for="time-yes">
+          <input type="checkbox" id="time-yes"> 태어난 시간을 알아요
+        </label>
+        <div class="time-row" id="time-row" hidden>
+          <select class="sel" id="in-h" aria-label="시"></select>
+          <span class="unit">시</span>
+          <select class="sel" id="in-mi" aria-label="분"></select>
+          <span class="unit">분</span>
+        </div>
+        <p class="hint">시간을 모르면 비워두세요. 그때는 시주를 빼고 여섯 글자로 봅니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="label">성별</span>
+        <div class="seg seg-gender" role="group" aria-label="성별">
+          <button type="button" class="seg-btn is-on" data-gender="female">여성</button>
+          <button type="button" class="seg-btn" data-gender="male">남성</button>
+        </div>
+        <p class="hint">대운이 흐르는 방향과 인연을 보는 자리가 성별에 따라 달라집니다.</p>
+      </div>
+
+      <p class="form-error" id="form-error" hidden></p>
+      <button type="submit" class="btn primary wide">내 사주 펼치기</button>
+    </form>
+
+    <div id="saju-result" hidden></div>
+  </section>
+
+  <!-- ================================================== TAB 2 : 연애타로 -->
+  <section class="panel" id="panel-tarot" role="tabpanel" hidden>
+    <div class="hero small">
+      <p class="eyebrow">메이저 아르카나 세 장</p>
+      <h1>마음이 걸린 자리를<br>카드 세 장으로</h1>
+      <p class="lede">22장을 섞어 펼친 뒤, 마음이 가는 카드 세 장을 고르세요. 첫 장은 지금, 둘째는 상대, 셋째는 결과를 봅니다.</p>
+    </div>
+
+    <div class="card context-card">
+      <h2>무엇이 궁금한가요</h2>
+      <div class="context-grid" id="context-grid"></div>
+    </div>
+
+    <div class="card tarot-stage" id="tarot-stage">
+      <div class="stage-head">
+        <h2 id="stage-title">카드를 섞어주세요</h2>
+        <p id="stage-sub">질문을 고르면 22장이 준비됩니다.</p>
+      </div>
+      <div class="deck-wrap" id="deck-wrap">
+        <div class="deck-stack" id="deck-stack" aria-hidden="true">
+          <span class="stack-card"></span><span class="stack-card"></span><span class="stack-card"></span>
+        </div>
+        <button type="button" class="btn primary" id="shuffle-btn" disabled>카드 섞기</button>
+      </div>
+      <div class="spread" id="spread" hidden></div>
+      <div class="slots" id="slots" hidden></div>
+    </div>
+
+    <div id="tarot-result" hidden></div>
+  </section>
+
+  <!-- ================================================== TAB 3 : 오늘 -->
+  <section class="panel" id="panel-today" role="tabpanel" hidden>
+    <div id="today-content"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-brand">정미년 사주 타로</p>
+  <p>만세력 계산과 카드 뽑기는 모두 이 브라우저 안에서 이루어집니다. 입력한 생일은 저장하지도, 보내지도 않아요.</p>
+  <p class="foot-small">2027 정미년, 22장 메이저 아르카나</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{{DATA}}
+</script>
+<script>
+{{ENGINE}}
+</script>
+<script>
+{{COPY}}
+</script>
+<script>
+{{READ}}
+</script>
+<script>
+{{ART}}
+</script>
+<script>
+{{TAROT}}
+</script>
+<script>
+{{APP}}
+</script>
+</body>
+</html>
